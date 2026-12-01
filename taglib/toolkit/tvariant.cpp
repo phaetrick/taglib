@@ -210,72 +210,72 @@ public:
 ////////////////////////////////////////////////////////////////////////////////
 
 Variant::Variant() :
-  d(std::make_shared<VariantPrivate>())
+  d(makeShared<VariantPrivate>())
 {
 }
 
 Variant::Variant(int val) :
-  d(std::make_shared<VariantPrivate>(val))
+  d(makeShared<VariantPrivate>(val))
 {
 }
 
 Variant::Variant(unsigned int val) :
- d(std::make_shared<VariantPrivate>(val))
+ d(makeShared<VariantPrivate>(val))
 {
 }
 
 Variant::Variant(long long val) :
- d(std::make_shared<VariantPrivate>(val))
+ d(makeShared<VariantPrivate>(val))
 {
 }
 
 Variant::Variant(unsigned long long val) :
- d(std::make_shared<VariantPrivate>(val))
+ d(makeShared<VariantPrivate>(val))
 {
 }
 
 Variant::Variant(bool val) :
- d(std::make_shared<VariantPrivate>(val))
+ d(makeShared<VariantPrivate>(val))
 {
 }
 
 Variant::Variant(double val) :
- d(std::make_shared<VariantPrivate>(val))
+ d(makeShared<VariantPrivate>(val))
 {
 }
 
 Variant::Variant(const char *val) :
- d(std::make_shared<VariantPrivate>(TagLib::String(val)))
+ d(makeShared<VariantPrivate>(TagLib::String(val)))
 {
 }
 
 Variant::Variant(const TagLib::String &val) :
- d(std::make_shared<VariantPrivate>(val))
+ d(makeShared<VariantPrivate>(val))
 {
 }
 
 Variant::Variant(const TagLib::StringList &val) :
- d(std::make_shared<VariantPrivate>(val))
+ d(makeShared<VariantPrivate>(val))
 {
 }
 
 Variant::Variant(const TagLib::ByteVector &val) :
- d(std::make_shared<VariantPrivate>(val))
+ d(makeShared<VariantPrivate>(val))
 {
 }
 
 Variant::Variant(const TagLib::ByteVectorList &val) :
- d(std::make_shared<VariantPrivate>(val))
+ d(makeShared<VariantPrivate>(val))
 {
 }
 
 Variant::Variant(const TagLib::List<TagLib::Variant> &val) :
- d(std::make_shared<VariantPrivate>(val))
+ d(makeShared<VariantPrivate>(val))
 {
 }
 
 Variant::Variant(const TagLib::Map<TagLib::String, TagLib::Variant> &val) :
- d(std::make_shared<VariantPrivate>(val))
+ d(makeShared<VariantPrivate>(val))
 {
 }
 

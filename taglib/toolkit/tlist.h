@@ -30,6 +30,8 @@
 #include <initializer_list>
 #include <memory>
 
+#include "tagliballocator.h"
+
 namespace TagLib {
 
   //! A generic, implicitly shared list.

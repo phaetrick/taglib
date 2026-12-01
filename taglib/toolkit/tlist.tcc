@@ -91,7 +91,7 @@ public:
 
 template <class T>
 List<T>::List() :
-  d(std::make_shared<ListPrivate<T>>())
+  d(makeShared<ListPrivate<T>>())
 {
 }
 
@@ -100,7 +100,7 @@ List<T>::List(const List<T> &) = default;
 
 template <class T>
 List<T>::List(std::initializer_list<T> init) :
-  d(std::make_shared<ListPrivate<T>>(init))
+  d(makeShared<ListPrivate<T>>(init))
 {
 }
 
@@ -359,7 +359,7 @@ template <class T>
 void List<T>::detach()
 {
   if(d.use_count() > 1) {
-    d = std::make_shared<ListPrivate<T>>(d->list);
+    d = makeShared<ListPrivate<T>>(d->list);
   }
 }
 

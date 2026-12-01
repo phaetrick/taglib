@@ -30,6 +30,7 @@
 
 #include "tbytevector.h"
 #include "taglib_export.h"
+#include "tagliballocator.h"
 
 /*!
  * \relates TagLib::String

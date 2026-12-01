@@ -73,6 +73,7 @@ set(tag_HDRS
   taglib_export.h
   ${CMAKE_CURRENT_BINARY_DIR}/../taglib_config.h
   toolkit/taglib.h
+  toolkit/tagliballocator.h
   toolkit/tstring.h
   toolkit/tlist.h
   toolkit/tlist.tcc
@@ -426,6 +427,7 @@ set(toolkit_SRCS
   toolkit/tdebuglistener.cpp
   toolkit/tzlib.cpp
   toolkit/tversionnumber.cpp
+  toolkit/tagliballocator.cpp
 )
 
 set(tag_LIB_SRCS

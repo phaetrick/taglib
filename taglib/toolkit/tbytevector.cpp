@@ -249,12 +249,12 @@ class ByteVector::ByteVectorPrivate
 {
 public:
   ByteVectorPrivate(unsigned int l, char c) :
-    data(std::make_shared<std::vector<char>>(l, c)),
+    data(makeShared<ByteStorage>(l, c)),
     offset(0),
     length(l) { }
 
   ByteVectorPrivate(const char *s, unsigned int l) :
-    data(std::make_shared<std::vector<char>>(s, s + l)),
+    data(makeShared<ByteStorage>(s, s + l)),
     offset(0),
     length(l) { }
 
@@ -265,7 +265,7 @@ public:
   {
   }
 
-  std::shared_ptr<std::vector<char>> data;
+  std::shared_ptr<ByteStorage> data;
   unsigned int       offset;
   unsigned int       length;
 };
@@ -634,7 +634,7 @@ ByteVector::ConstReverseIterator ByteVector::rbegin() const
 {
   // Workaround for the Solaris Studio 12.4 compiler.
   // We need a const reference to the data vector so we can ensure the const version of rbegin() is called.
-  const std::vector<char> &v = *d->data;
+  const ByteStorage &v = *d->data;
   return v.rbegin() + (v.size() - (d->offset + d->length));
 }
 
@@ -648,7 +648,7 @@ ByteVector::ConstReverseIterator ByteVector::rend() const
 {
   // Workaround for the Solaris Studio 12.4 compiler.
   // We need a const reference to the data vector so we can ensure the const version of rbegin() is called.
-  const std::vector<char> &v = *d->data;
+  const ByteStorage &v = *d->data;
   return v.rbegin() + (v.size() - d->offset);
 }
 

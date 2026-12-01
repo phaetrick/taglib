@@ -50,7 +50,7 @@ public:
 
 template <class Key, class T>
 Map<Key, T>::Map() :
-  d(std::make_shared<MapPrivate<Key, T>>())
+  d(makeShared<MapPrivate<Key, T>>())
 {
 }
 
@@ -59,7 +59,7 @@ Map<Key, T>::Map(const Map<Key, T> &) = default;
 
 template <class Key, class T>
 Map<Key, T>::Map(std::initializer_list<std::pair<const Key, T>> init) :
-  d(std::make_shared<MapPrivate<Key, T>>(init))
+  d(makeShared<MapPrivate<Key, T>>(init))
 {
 }
 
@@ -224,7 +224,7 @@ template <class Key, class T>
 void Map<Key, T>::detach()
 {
   if(d.use_count() > 1) {
-    d = std::make_shared<MapPrivate<Key, T>>(d->map);
+    d = makeShared<MapPrivate<Key, T>>(d->map);
   }
 }
 

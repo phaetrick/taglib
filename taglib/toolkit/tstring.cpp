@@ -153,14 +153,14 @@ namespace TagLib {
 ////////////////////////////////////////////////////////////////////////////////
 
 String::String() :
-  d(std::make_shared<StringPrivate>())
+  d(makeShared<StringPrivate>())
 {
 }
 
 String::String(const String &) = default;
 
 String::String(const std::string &s, Type t) :
-  d(std::make_shared<StringPrivate>())
+  d(makeShared<StringPrivate>())
 {
   if(t == Latin1)
     copyFromLatin1(d->data, s.c_str(), s.length());
@@ -177,7 +177,7 @@ String::String(const std::wstring &s) :
 }
 
 String::String(const std::wstring &s, Type t) :
-  d(std::make_shared<StringPrivate>())
+  d(makeShared<StringPrivate>())
 {
   if(t == UTF16 || t == UTF16BE || t == UTF16LE) {
     copyFromUTF16(d->data, s.c_str(), s.length(), t);
@@ -193,7 +193,7 @@ String::String(const wchar_t *s) :
 }
 
 String::String(const wchar_t *s, Type t) :
-  d(std::make_shared<StringPrivate>())
+  d(makeShared<StringPrivate>())
 {
   if(s) {
     if(t == UTF16 || t == UTF16BE || t == UTF16LE) {
@@ -206,7 +206,7 @@ String::String(const wchar_t *s, Type t) :
 }
 
 String::String(const char *s, Type t) :
-  d(std::make_shared<StringPrivate>())
+  d(makeShared<StringPrivate>())
 {
   if(s) {
     if(t == Latin1)
@@ -220,7 +220,7 @@ String::String(const char *s, Type t) :
 }
 
 String::String(wchar_t c, Type t) :
-  d(std::make_shared<StringPrivate>())
+  d(makeShared<StringPrivate>())
 {
   if(t == UTF16 || t == UTF16BE || t == UTF16LE)
     copyFromUTF16(d->data, &c, 1, t);
@@ -230,7 +230,7 @@ String::String(wchar_t c, Type t) :
 }
 
 String::String(char c, Type t) :
-  d(std::make_shared<StringPrivate>())
+  d(makeShared<StringPrivate>())
 {
   if(t == Latin1)
     copyFromLatin1(d->data, &c, 1);
@@ -242,7 +242,7 @@ String::String(char c, Type t) :
 }
 
 String::String(const ByteVector &v, Type t) :
-  d(std::make_shared<StringPrivate>())
+  d(makeShared<StringPrivate>())
 {
   if(v.isEmpty())
     return;

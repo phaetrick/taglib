@@ -31,8 +31,11 @@
 #include <iosfwd>
 
 #include "taglib_export.h"
+#include "tagliballocator.h"
 
 namespace TagLib {
+
+  using ByteStorage = std::vector<char, Allocator<char>>;
 
   //! A byte vector
 
@@ -46,10 +49,10 @@ namespace TagLib {
   {
   public:
 #ifndef DO_NOT_DOCUMENT
-    using Iterator = std::vector<char>::iterator;
-    using ConstIterator = std::vector<char>::const_iterator;
-    using ReverseIterator = std::vector<char>::reverse_iterator;
-    using ConstReverseIterator = std::vector<char>::const_reverse_iterator;
+    using Iterator = ByteStorage::iterator;
+    using ConstIterator = ByteStorage::const_iterator;
+    using ReverseIterator = ByteStorage::reverse_iterator;
+    using ConstReverseIterator = ByteStorage::const_reverse_iterator;
 #endif
 
     /*!
